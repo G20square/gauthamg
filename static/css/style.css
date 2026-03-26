@@ -1,0 +1,375 @@
+/* Custom Styles - Modern Slate Theme */
+:root {
+    /* Extracted Palette - Dark Theme */
+    --primary-color: #ced2d9;
+    /* Silver/Light Gray - Main Text/Highlights */
+    --secondary-color: #9ca2a8;
+    /* Medium Gray - Muted Text/Borders */
+    --accent-color: #56605c;
+    /* Slate - Interactive Elements */
+
+    --bg-dark: #101416;
+    /* Deep Dark - Main Background */
+    --bg-panel: #232927;
+    /* Dark Slate Greenish - Cards/Sections */
+
+    --text-color: #f0f0f0;
+    /* Off-White - Body Text */
+
+    /* Functional Colors */
+    --link-color: #ced2d9;
+    --link-hover: #ffffff;
+    --border-color: #2c353b;
+
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+[data-bs-theme="dark"] {
+    --primary-color: #ced2d9;
+    --secondary-color: #56605c;
+    --section-bg: #101416;
+    --card-bg: #232927;
+    --text-color: #f0f0f0;
+}
+
+body {
+    font-family: var(--font-body);
+    padding-top: 56px;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--primary-color);
+}
+
+section {
+    padding: 80px 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(16, 20, 22, 0.95) !important;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    color: var(--primary-color) !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    color: var(--secondary-color) !important;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(16, 20, 22, 0.7), rgba(16, 20, 22, 0.4)), url('../img/theme-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    /* Smooth gradient fade at bottom to blend with content */
+    mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+.hero-section h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #ffffff;
+    letter-spacing: -2px;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Buttons */
+/* Skill Cards */
+.skill-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+
+.skill-card .progress {
+    background-color: var(--bg-dark);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-card .progress-bar {
+    background-color: var(--primary-color);
+    transition: width 1.5s ease-out;
+    border-radius: 20px;
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, .15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .15) 50%, rgba(255, 255, 255, .15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+    animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+    0% {
+        background-position: 1rem 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.skill-icon i {
+    color: var(--primary-color) !important;
+    transition: transform 0.3s;
+}
+
+.skill-card:hover .skill-icon i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.skill-card .card-title {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: var(--bg-dark);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    padding: 10px 30px;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.btn-primary:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--bg-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline-light {
+    border-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--bg-dark);
+}
+
+/* Project Cards */
+.project-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    border-color: var(--secondary-color);
+}
+
+.project-card .card-body {
+    padding: 24px;
+}
+
+.project-card .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.project-card .card-text {
+    color: var(--secondary-color);
+}
+
+/* Contact Form */
+.contact-form {
+    background-color: var(--bg-panel);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.form-control {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    background-color: var(--bg-dark);
+    border-color: var(--primary-color);
+    color: var(--text-color);
+    box-shadow: 0 0 0 2px rgba(206, 210, 217, 0.2);
+}
+
+/* Timeline */
+.timeline {
+    border-left: 2px solid var(--border-color);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--bg-dark);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+}
+
+.timeline-content {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.timeline-content h5 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.timeline-content .text-muted {
+    color: var(--secondary-color) !important;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bg-dark) !important;
+    border-top: 1px solid var(--border-color);
+    padding: 60px 0;
+}
+
+footer .social-links a {
+    color: var(--secondary-color) !important;
+    font-size: 1.2rem;
+    margin: 0 15px;
+    transition: color 0.2s;
+}
+
+footer .social-links a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Utility */
+.text-muted {
+    color: var(--secondary-color) !important;
+}
+
+.bg-dark {
+    background-color: var(--bg-panel) !important;
+}
+
+.text-white {
+    color: var(--text-color) !important;
+}
+
+.border-secondary {
+    border-color: var(--secondary-color) !important;
+}
+
+.table-dark {
+    --bs-table-bg: var(--bg-panel);
+    --bs-table-color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+/* Dashboard */
+.card-header {
+    background-color: var(--bg-panel) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+.skill-dashboard-card {
+    transition: transform 0.2s;
+}
+
+.skill-dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.skill-dashboard-card .card-title {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* Enhanced Skill Card Visibility */
+.skill-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+}
+
+/* About Me Image Styling */
+.about-img {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.about-img:hover {
+    transform: scale(1.02) rotate(1deg);
+}
